@@ -298,3 +298,123 @@ function openPlayer(provider) {
 }
 
 function closeModal(id) {
+  
+  const modal = $(`#${id}`);
+  if (modal) modal.hidden = true;
+  if (id === 'playerModal') {
+    $('#playerFrameWrap').innerHTML = '';
+  }
+}
+
+function openModal(id) {
+  const modal = $(`#${id}`);
+  if (modal) modal.hidden = false;
+}
+
+document.querySelectorAll('.nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    activeView = button.dataset.view;
+    activeCategory = 'All';
+    renderCategories();
+    renderPlatforms();
+  });
+});
+
+categoryContainer.addEventListener('click', event => {
+  const button = event.target.closest('[data-category]');
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  renderCategories();
+  renderPlatforms();
+});
+
+platformContainer.addEventListener('click', event => {
+  const fav = event.target.closest('[data-favourite]');
+  const open = event.target.closest('[data-open]');
+  const play = event.target.closest('[data-play]');
+
+  if (fav) toggleFavourite(fav.dataset.favourite);
+  if (open) {
+    const provider = providerById(open.dataset.open);
+    if (provider) discover(provider);
+  }
+  if (play) {
+    const provider = providerById(play.dataset.play);
+    if (provider) openPlayer(provider);
+  }
+});
+
+$('#platformSearch').addEventListener('input', event => {
+  platformTerm = event.target.value.trim();
+  renderPlatforms();
+});
+
+$('#topicSearchBtn').addEventListener('click', () => {
+  const query = $('#topicSearch').value.trim();
+  if (!query) {
+    showMessage('Add a topic first', 'Enter a search topic.');
+    return;
+  }
+  const firstProvider = visibleProviders()[0] || providers[0];
+  if (firstProvider) discover(firstProvider, query);
+});
+
+$('#topicSearch').addEventListener('keydown', event => {
+  if (event.key === 'Enter') $('#topicSearchBtn').click();
+});
+
+$('#historyList').addEventListener('click', event => {
+  const item = event.target.closest('[data-history]');
+  if (!item) return;
+  const entry = history.find(h => h.query === item.dataset.history);
+  const provider = entry && providerById(entry.platformId);
+  if (provider) discover(provider, entry.query);
+});
+
+$('#clearHistory').addEventListener('click', () => {
+  history = [];
+  writeStore(STORAGE.history, history);
+  renderHistory();
+});
+
+$('#settingsOpen').addEventListener('click', () => openModal('settingsModal'));
+
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.addEventListener('click', () => closeModal(button.dataset.close));
+});
+
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', event => {
+    if (event.target === backdrop) closeModal(backdrop.id);
+  });
+});
+
+$('#clearAllData').addEventListener('click', () => {
+  Object.values(STORAGE).forEach(key => localStorage.removeItem(key));
+  favourites = [];
+  recent = [];
+  history = [];
+  renderPlatforms();
+  renderHistory();
+  closeModal('settingsModal');
+  $('#ageGate').hidden = false;
+});
+
+$('#openExternal').addEventListener('click', () => {
+  if (selectedProvider?.website) openUrl(selectedProvider.website);
+});
+
+$('#confirmAge').addEventListener('click', () => {
+  writeStore(STORAGE.consent, true);
+  $('#ageGate').hidden = true;
+});
+
+renderCategories();
+renderPlatforms();
+renderHistory();
+
+if (!readStore(STORAGE.consent, false)) {
+  $('#ageGate').hidden = false;
+}
+
+  
