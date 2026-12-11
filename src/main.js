@@ -1,4 +1,6 @@
+
 import './style.css';
+import { providers, getSearchUrl } from './providers/providers.js';
 
 const app = document.querySelector('#app');
 
@@ -12,14 +14,12 @@ app.innerHTML = `
     <section class="hero">
       <p class="eyebrow">YOUR PRIVATE DISCOVERY SPACE</p>
       <h1>Discover your <span>next video.</span></h1>
-      <p class="subtitle">
-        Search and explore supported adult video platforms in one place.
-      </p>
+      <p class="subtitle">Search supported platforms from one place.</p>
     </section>
 
     <section class="search-panel">
       <input id="search" type="search"
-        placeholder="Search videos or topics..." />
+        placeholder="Enter a search topic..." />
       <button id="searchBtn">SEARCH</button>
     </section>
 
@@ -35,10 +35,7 @@ app.innerHTML = `
       <div class="empty">
         <div class="empty-icon">▶</div>
         <h3>Ready to explore?</h3>
-        <p>Choose a platform or enter a search.</p>
-        <p class="notice">
-          Search and playback require an authorised provider integration.
-        </p>
+        <p>Enter a topic and select a platform.</p>
       </div>
     </section>
 
@@ -48,16 +45,10 @@ app.innerHTML = `
   </main>
 `;
 
-const providers = [
-  { name: 'XVideos', description: 'Video platform' },
-  { name: 'xHamster', description: 'Video platform' },
-  { name: 'Lesbify', description: 'Video platform' },
-  { name: 'iPorn', description: 'Video platform' }
-];
-
 const platformContainer = document.querySelector('#platforms');
+const results = document.querySelector('#results');
 
-providers.forEach((provider) => {
+providers.forEach(provider => {
   const card = document.createElement('article');
   card.className = 'platform-card';
 
@@ -65,38 +56,65 @@ providers.forEach((provider) => {
   heading.textContent = provider.name;
 
   const description = document.createElement('p');
-  description.textContent = provider.description;
+  description.textContent = 'Search this platform';
 
-  const status = document.createElement('span');
-  status.className = 'status';
-  status.textContent = 'Integration pending';
+  const button = document.createElement('button');
+  button.className = 'platform-button';
+  button.textContent = 'OPEN SEARCH';
 
-  card.append(heading, description, status);
+  button.addEventListener('click', () => searchProvider(provider));
+
+  card.append(heading, description, button);
   platformContainer.appendChild(card);
 });
 
+function searchProvider(provider) {
+  const query = document.querySelector('#search').value.trim();
+
+  if (!query) {
+    results.innerHTML = `
+      <div class="empty">
+        <h3>Enter a search topic first</h3>
+        <p>Type something in the search box.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const url = getSearchUrl(provider, query);
+
+  results.innerHTML = `
+    <div class="empty">
+      <h3>Opening ${provider.name}</h3>
+      <p>Your search is ready.</p>
+    </div>
+  `;
+
+  window.open(url, '_blank');
+}
+
 document.querySelector('#searchBtn').addEventListener('click', () => {
   const query = document.querySelector('#search').value.trim();
-  const results = document.querySelector('#results');
 
-  results.innerHTML = '';
+  if (!query) {
+    results.innerHTML = `
+      <div class="empty">
+        <h3>Enter a search topic</h3>
+        <p>Type something before searching.</p>
+      </div>
+    `;
+    return;
+  }
 
-  const message = document.createElement('div');
-  message.className = 'empty';
-
-  const heading = document.createElement('h3');
-  heading.textContent = query ? 'Search integration pending' : 'Enter a search';
-
-  const paragraph = document.createElement('p');
-  paragraph.textContent = query
-    ? 'Live results will appear when an authorised provider API or approved search integration is connected.'
-    : 'Type something in the search box to get started.';
-
-  message.append(heading, paragraph);
-  results.appendChild(message);
+  results.innerHTML = `
+    <div class="empty">
+      <h3>Choose a platform</h3>
+      <p>Select one of the platform cards above to search.</p>
+    </div>
+  `;
 });
 
-document.querySelector('#search').addEventListener('keydown', (event) => {
+document.querySelector('#search').addEventListener('keydown', event => {
   if (event.key === 'Enter') {
     document.querySelector('#searchBtn').click();
   }
