@@ -1,8 +1,13 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root {
-  font-family: Inter, Arial, sans-serif;
+  font-family: 'Inter', Arial, sans-serif;
   color: #f5f6fa;
-  background: #090d16;
+  background: #080b12;
   font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -13,23 +18,33 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #090d16;
+  background:
+    radial-gradient(ellipse at 50% 0%, #20283b 0%, transparent 48%),
+    #080b12;
+}
+
+button, input {
+  font: inherit;
 }
 
 .topbar {
-  height: 68px;
-  padding: 0 7%;
+  height: 70px;
+  padding: 0 max(6%, calc((100% - 1100px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #111827;
-  border-bottom: 1px solid #263044;
+  background: rgba(13, 18, 29, .94);
+  border-bottom: 1px solid #252d3d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(16px);
 }
 
 .brand {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 .brand span,
@@ -40,116 +55,182 @@ body {
 .age {
   border: 1px solid #f0b90b;
   color: #f0b90b;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-weight: 800;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 main {
-  width: min(100% - 32px, 1000px);
+  width: min(100% - 32px, 1050px);
   margin: 0 auto;
 }
 
 .hero {
-  padding: 65px 0 35px;
+  padding: 75px 12px 30px;
   text-align: center;
 }
 
-.eyebrow,
-.muted {
+.eyebrow {
   color: #f0b90b;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  margin: 15px 0;
-  font-size: clamp(32px, 6vw, 52px);
-  line-height: 1.1;
+  margin: 18px 0;
+  font-size: clamp(34px, 7vw, 58px);
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -2px;
 }
 
 .subtitle {
   color: #9ca8ba;
   font-size: 15px;
+  line-height: 1.7;
 }
 
 .search-panel {
   display: flex;
   gap: 10px;
-  max-width: 720px;
-  margin: 25px auto 55px;
+  max-width: 730px;
+  margin: 30px auto 65px;
+  padding: 8px;
+  background: #111827;
+  border: 1px solid #303b50;
+  border-radius: 15px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
 }
 
 .search-panel input {
   flex: 1;
   min-width: 0;
-  padding: 17px;
-  border: 1px solid #303b50;
+  padding: 15px 14px;
+  border: 0;
   border-radius: 9px;
-  background: #151e2d;
+  background: transparent;
   color: white;
   font-size: 15px;
   outline: none;
 }
 
-.search-panel input:focus {
+.search-panel input::placeholder {
+  color: #718096;
+}
+
+.search-panel:focus-within {
   border-color: #f0b90b;
+  box-shadow: 0 0 0 3px rgba(240, 185, 11, .08);
 }
 
 button {
   border: 0;
-  border-radius: 9px;
-  padding: 0 24px;
+  border-radius: 10px;
+  padding: 0 23px;
   background: #f0b90b;
   color: #090d16;
   font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .7px;
   cursor: pointer;
+  transition: .2s ease;
+}
+
+button:hover {
+  background: #ffd34e;
+  transform: translateY(-2px);
 }
 
 button:active {
   transform: scale(.97);
 }
 
+.section {
+  margin-bottom: 30px;
+}
+
 .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .section-heading h2 {
+  margin: 0;
   font-size: 21px;
+  font-weight: 800;
+}
+
+.muted {
+  color: #f0b90b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
 .platform-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .platform-card {
-  padding: 22px;
-  border: 1px solid #273246;
-  border-radius: 12px;
-  background: #111827;
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  min-height: 160px;
+  border: 1px solid #283247;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #182235, #101723 75%);
+  transition: .25s ease;
+}
+
+.platform-card::after {
+  content: '';
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: -45px;
+  top: -45px;
+  border-radius: 50%;
+  background: rgba(240, 185, 11, .07);
+  pointer-events: none;
+}
+
+.platform-card:hover {
+  transform: translateY(-4px);
+  border-color: #b88d16;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
 }
 
 .platform-card h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
+  margin: 0 0 9px;
+  font-size: 20px;
+  font-weight: 800;
 }
 
-.platform-card p,
-.muted {
-  color: #8d9bb0;
+.platform-card p {
+  margin: 0 0 19px;
+  color: #91a0b5;
+  font-size: 13px;
+}
+
+.platform-button {
+  min-height: 39px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font-size: 10px;
 }
 
 .status {
   display: inline-block;
   margin-top: 8px;
   padding: 6px 9px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: #292b27;
   color: #f0b90b;
   font-size: 11px;
@@ -157,21 +238,34 @@ button:active {
 
 .results {
   margin: 35px 0;
-  padding: 30px 20px;
-  border: 1px solid #273246;
-  border-radius: 12px;
-  background: #111827;
+  padding: 38px 20px;
+  border: 1px solid #283247;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #151e2d, #0e1521);
   text-align: center;
 }
 
 .empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(240, 185, 11, .1);
   color: #f0b90b;
-  font-size: 35px;
+  font-size: 23px;
+}
+
+.empty h3 {
+  margin: 15px 0 8px;
+  font-size: 18px;
 }
 
 .empty p {
   color: #9ca8ba;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .notice {
@@ -182,12 +276,41 @@ footer {
   padding: 30px 0;
   color: #718096;
   text-align: center;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: .5px;
 }
 
 @media (max-width: 520px) {
+  .topbar {
+    height: 62px;
+    padding: 0 20px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  main {
+    width: calc(100% - 28px);
+  }
+
+  .hero {
+    padding: 55px 5px 20px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+    letter-spacing: -1.5px;
+  }
+
   .search-panel {
     flex-direction: column;
+    margin: 25px auto 45px;
+    padding: 8px;
+  }
+
+  .search-panel input {
+    min-height: 48px;
   }
 
   .search-panel button {
@@ -196,9 +319,15 @@ footer {
 
   .platform-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .hero {
-    padding-top: 45px;
+  .platform-card {
+    min-height: 145px;
+    padding: 21px;
+  }
+
+  .results {
+    padding: 30px 15px;
   }
 }
