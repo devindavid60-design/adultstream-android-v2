@@ -1,5 +1,7 @@
 
 import './style.css';
+import { Browser } from '@capacitor/browser';
+import { Capacitor } from '@capacitor/core';
 import { providers, getSearchUrl } from './providers/providers.js';
 
 const app = document.querySelector('#app');
@@ -68,7 +70,7 @@ providers.forEach(provider => {
   platformContainer.appendChild(card);
 });
 
-function searchProvider(provider) {
+async function searchProvider(provider) {
   const query = document.querySelector('#search').value.trim();
 
   if (!query) {
@@ -90,7 +92,20 @@ function searchProvider(provider) {
     </div>
   `;
 
-  window.open(url, '_blank');
+  try {
+    if (Capacitor.isNativePlatform()) {
+      await Browser.open({ url });
+    } else {
+      window.open(url, '_blank');
+    }
+  } catch (error) {
+    results.innerHTML = `
+      <div class="empty">
+        <h3>Unable to open search</h3>
+        <p>Please try again.</p>
+      </div>
+    `;
+  }
 }
 
 document.querySelector('#searchBtn').addEventListener('click', () => {
